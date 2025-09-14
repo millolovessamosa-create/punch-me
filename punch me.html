@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Punch Me Please 💖🚗</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #ffd6e8, #ffe4f0);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      padding: 30px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 3em;
+      color: #d63384;
+    }
+    #punchBtn, #runBtn {
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.5em;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+      box-shadow: 0 5px #c2185b;
+    }
+    #reaction {
+      margin-top: 20px;
+      font-size: 1.3em;
+      color: #6c3483;
+    }
+    #meter {
+      margin: 30px auto;
+      width: 80%;
+      height: 30px;
+      background-color: #f8bbd0;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    #fill {
+      height: 100%;
+      width: 0%;
+      background-color: #c2185b;
+      transition: width 0.3s ease-in-out;
+    }
+    #photoSection {
+      margin-top: 40px;
+      position: relative;
+      height: 300px;
+    }
+    #uploadedPhoto {
+      max-width: 200px;
+      border-radius: 12px;
+      margin-top: 10px;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+    #car {
+      position: absolute;
+      top: 200px;
+      left: -300px;
+      width: 200px;
+      transition: left 2s ease-in-out;
+      z-index: 2;
+    }
+    #glove {
+      position: absolute;
+      top: 50px;
+      left: -150px;
+      width: 100px;
+      transition: left 0.5s ease-in-out;
+      z-index: 10;
+    }
+    #hateWall {
+      margin-top: 50px;
+      background-color: #fff0f5;
+      border: 2px dashed #ff69b4;
+      padding: 20px;
+      border-radius: 12px;
+    }
+    .note {
+      background-color: #ffc0cb;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      display: inline-block;
+      max-width: 200px;
+      font-size: 0.9em;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Punch Me Please 💖</h1>
+  <p>I messed up. You deserve better. Punch me, roast me, run me over. No forgiveness. Just vibes.</p>
+
+  <button id="punchBtn">PUNCH ME 🥊</button>
+  <button id="runBtn">RUN ME OVER 🚗</button>
+  <div id="reaction"></div>
+
+  <div id="meter">
+    <div id="fill"></div>
+  </div>
+  <p><strong>Damage Meter 💥</strong></p>
+
+  <div id="photoSection">
+    <h2>CHICKEN 🐔 (My Shameful Face)</h2>
+    <img id="uploadedPhoto" src="chicken.jpg" alt="CHICKEN">
+    <img id="car" src="CAR.jpg" alt="Pink Ferrari">
+    <img id="glove" src="glove.jpg" alt="Boxing Glove">
+  </div>
+
+  <div id="hateWall">
+    <h2>Wall of Hate 💔</h2>
+    <input type="text" id="noteInput" placeholder="Write your roast here...">
+    <button onclick="addNote()">Add Note</button>
+    <div id="notesContainer"></div>
+  </div>
+
+  <!-- Goofy sound effects -->
+  <audio id="punchSound" src="https://www.myinstants.com/media/sounds/vine-boom.mp3"></audio>
+  <audio id="runSound" src="https://www.myinstants.com/media/sounds/goofy-ahh-sound-effect.mp3"></audio>
+
+  <script>
+    let punchCount = 0;
+    const reaction = document.getElementById('reaction');
+    const fill = document.getElementById('fill');
+    const car = document.getElementById('car');
+    const glove = document.getElementById('glove');
+    const punchSound = document.getElementById('punchSound');
+    const runSound = document.getElementById('runSound');
+
+    document.getElementById('punchBtn').addEventListener('click', () => {
+      punchCount++;
+      reaction.innerText = getReaction(punchCount);
+      fill.style.width = Math.min(punchCount * 10, 100) + '%';
+      punchSound.play();
+
+      glove.style.left = '50%';
+      setTimeout(() => {
+        glove.style.left = '-150px';
+      }, 500);
+    });
+
+    document.getElementById('runBtn').addEventListener('click', () => {
+      car.style.left = '50%';
+      runSound.play();
+      reaction.innerText = "You ran me over. I deserved that. 💀";
+      setTimeout(() => {
+        car.style.left = '-300px';
+      }, 1500);
+    });
+
+    function getReaction(count) {
+      const messages = [
+        "Oof! That hurt... but I deserved it.",
+        "Another one? Fair enough.",
+        "Okay okay, I'm sorry!",
+        "You're really mad, huh?",
+        "I get it. I'm a clown 🤡",
+        "Please continue.",
+        "I’ll never mess up again (probably).",
+        "You’re really going for it.",
+        "Damage level: catastrophic.",
+        "I am emotionally totaled 💥"
+      ];
+      return messages[Math.min(count - 1, messages.length - 1)];
+    }
+
+    function addNote() {
+      const input = document.getElementById('noteInput');
+      const text = input.value.trim();
+      if (text) {
+        const note = document.createElement('div');
+        note.className = 'note';
+        note.innerText = text;
+        document.getElementById('notesContainer').appendChild(note);
+        input.value = '';
+      }
+    }
+  </script>
+
+</body>
+</html>
